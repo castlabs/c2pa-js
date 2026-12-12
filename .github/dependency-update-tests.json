@@ -1,0 +1,13 @@
+{
+  "tests": [
+    {
+      "paths": [
+        ""
+      ],
+      "checks": [
+        "main"
+      ]
+    }
+  ],
+  "exempt_paths": []
+}

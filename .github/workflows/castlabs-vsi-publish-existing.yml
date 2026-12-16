@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   promote:
-    if: github.repository == 'castlabs/c2pa-js' && github.ref == 'refs/heads/main' && (inputs.confirm_tag == 'v1.0.8' || inputs.confirm_tag == 'v1.0.9')
+    if: github.repository == 'castlabs/c2pa-js' && github.ref == 'refs/heads/stardustproof/main' && (inputs.confirm_tag == 'v1.0.8' || inputs.confirm_tag == 'v1.0.9')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:

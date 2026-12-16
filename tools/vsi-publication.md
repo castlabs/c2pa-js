@@ -18,7 +18,7 @@ replaced. Its WASM SHA-256 is also recorded in the candidate's reviewed
 
 `v1.0.9` now has a complete enabled descriptor for the final qualified draft.
 This is **not a public release yet**: publication still requires independent
-review, merge to main and an explicit main-only promotion dispatch by the parent.
+review, merge to stardustproof/main and an explicit stardustproof/main-only promotion dispatch by the parent.
 There are no arbitrary repository, version, run, source or descriptor-file inputs.
 `confirm_tag` must exactly select an enabled record; no trimming or fallback occurs.
 
@@ -73,8 +73,8 @@ The nineteen top-level files are the four tarballs, `SHA256SUMS`,
 
 ## Promotion Gates
 
-Dispatch `castlabs-vsi-publish-existing.yml` only on main with the exact
-`confirm_tag`. The automation checkout is the reviewed main workflow SHA.
+Dispatch `castlabs-vsi-publish-existing.yml` only on stardustproof/main with the exact
+`confirm_tag`. The automation checkout is the reviewed stardustproof/main workflow SHA.
 The enabled locked descriptor emits `source_sha` via `GITHUB_OUTPUT` before
 the separate source checkout. No source ref comes directly from user input,
 and no `GITHUB_ENV` or `GITHUB_RUN_*` impersonation is used. Concurrency is per tag.
@@ -82,7 +82,7 @@ and no `GITHUB_ENV` or `GITHUB_RUN_*` impersonation is used. Concurrency is per 
 The verifier requires the exact original successful workflow-dispatch run attempt,
 repository and head repository, workflow ID/path, source/branch, and exactly the
 successful `build` and `publish` jobs. It imports `verifySource`, `verifyEvidence`
-and `validateInputs(true)` from the locked SOURCE checkout, never from main.
+and `validateInputs(true)` from the locked SOURCE checkout, never from stardustproof/main.
 It checks the qualified SDK602 metadata and Git ancestry, including native Linux
 and Windows qualification run `39004446457`, attempt `1`, without Cargo.
 

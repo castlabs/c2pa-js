@@ -111,8 +111,13 @@ label `1.0.7` maps to tag `v1.0.7`; package versions remain independent:
 Bootstrap: the upstream-only guards in `release.yml` must be reviewed and merged
 before, or together with, default-branch registration of the manual workflow.
 Both inherited release jobs now require `github.repository == 'contentauth/c2pa-js'`.
-Consequently a Castlabs `main` push cannot run Changesets, automatic npm publication,
-or the inherited release-docs job. The npm commands themselves are unchanged.
+`release.yml` runs only on pushes to `main`. The Castlabs default branch is
+`stardustproof/main`, so Castlabs merges do not run Changesets, automatic npm
+publication or the inherited release-docs job. `main` mirrors upstream `main`
+and carries upstream's `release.yml` without these guards, so the **Release**
+workflow is disabled in this repository's GitHub Actions settings; if it is
+re-enabled, mirror updates can run upstream's release jobs here. The npm
+commands themselves are unchanged.
 The manual workflow and its helpers must first be reviewed and merged onto
 the Castlabs repository's default branch before GitHub registers
 `workflow_dispatch`. An unshared local commit cannot be built by a hosted runner:
@@ -247,8 +252,8 @@ exact tag matching and fail-closed API errors, without contacting GitHub.
 ## Castlabs VSI Bundle
 
 The [`Castlabs VSI Bundle`](.github/workflows/castlabs-vsi-bundle.yml) workflow
-must be merged onto default `main` before manual dispatch is available. This is
-registration only: it does not move the legacy `main` product to bundle `1.0.8`
+must be merged onto the default branch `stardustproof/main` before manual dispatch is available. This is
+registration only: it does not move the legacy `stardustproof/main` product to bundle `1.0.8`
 or change SDK pins or package versions. Its pull-request triggers target only
 `feat/live-video-vsi`, `feat/vsi-browser-api` and `ci/vsi-browser-bundle`, not this
 bootstrap PR to `main`.
@@ -257,7 +262,7 @@ After registration, select the maintainer-approved VSI release-candidate branch
 (currently `ci/vsi-browser-bundle`) with `--ref`, and supply its exact full HEAD
 SHA. That ref must contain the workflow, all VSI release helpers and release
 inputs; both jobs check out that source SHA. Helpers are intentionally not
-duplicated on `main`. For an explicitly approved build-only run:
+duplicated on `stardustproof/main`. For an explicitly approved build-only run:
 
 ```sh
 gh workflow run castlabs-vsi-bundle.yml --repo castlabs/c2pa-js \
@@ -266,7 +271,7 @@ gh workflow run castlabs-vsi-bundle.yml --repo castlabs/c2pa-js \
   -f bundle_version=1.0.8 -F publish=false
 ```
 
-Never select `--ref main` for VSI `1.0.8`. Dispatch rejects a `source_sha` that
+Never select `--ref stardustproof/main` for VSI `1.0.8`. Dispatch rejects a `source_sha` that
 differs from the selected ref's commit (`GITHUB_SHA`); if the branch advances,
 review its new HEAD before dispatch. An active workflow ID alone does not prove
 default-branch registration. `publish=false` cannot create a release; a separately

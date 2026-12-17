@@ -236,8 +236,8 @@ function verifyTag(draft, descriptor) {
 export function verifyDispatch(env, { origin }) {
   assert.equal(env.GITHUB_REPOSITORY, origin.repository);
   assert.equal(env.GITHUB_EVENT_NAME, 'workflow_dispatch');
-  assert.equal(env.GITHUB_REF, 'refs/heads/main');
-  assert.equal(env.GITHUB_WORKFLOW_REF, `${origin.repository}/.github/workflows/castlabs-vsi-publish-existing.yml@refs/heads/main`);
+  assert.equal(env.GITHUB_REF, 'refs/heads/stardustproof/main');
+  assert.equal(env.GITHUB_WORKFLOW_REF, `${origin.repository}/.github/workflows/castlabs-vsi-publish-existing.yml@refs/heads/stardustproof/main`);
   assert.equal(env.CONFIRM_TAG, origin.tag);
   assert.equal(env.GITHUB_ACTIONS, 'true');
 }

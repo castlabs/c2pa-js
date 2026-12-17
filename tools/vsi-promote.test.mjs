@@ -36,8 +36,8 @@ const originalJobs = ({ origin }) => ['build', 'publish'].map(name => ({ name, r
 const release = ({ origin }) => ({ id: origin.releaseId, tag_name: origin.tag, target_commitish: origin.sourceSha, prerelease: false, draft: true, immutable: false });
 const assets = ({ anchors, assetPins }) => assetPins.map(([name, id, size, digest]) => ({ name, id, size, state: 'uploaded', digest: `sha256:${digest ?? anchors[name]?.sha256 ?? 'a'.repeat(64)}` }));
 const dispatch = ({ origin }) => ({
-  GITHUB_REPOSITORY: origin.repository, GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_REF: 'refs/heads/main',
-  GITHUB_WORKFLOW_REF: `${origin.repository}/.github/workflows/castlabs-vsi-publish-existing.yml@refs/heads/main`,
+  GITHUB_REPOSITORY: origin.repository, GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_REF: 'refs/heads/stardustproof/main',
+  GITHUB_WORKFLOW_REF: `${origin.repository}/.github/workflows/castlabs-vsi-publish-existing.yml@refs/heads/stardustproof/main`,
   CONFIRM_TAG: origin.tag, GITHUB_ACTIONS: 'true'
 });
 
@@ -509,7 +509,7 @@ test('script and workflow safety boundaries stay explicit', () => {
   const promote = workflow.split('  promote:')[1].split('  public-smoke:')[0];
   const guard = promote.match(/^    if: (.*)$/m)?.[1] ?? '';
   assert.match(guard, /github.repository == 'castlabs\/c2pa-js'/);
-  assert.match(guard, /github.ref == 'refs\/heads\/main'/);
+  assert.match(guard, /github.ref == 'refs\/heads\/stardustproof\/main'/);
   assert.match(guard, /inputs.confirm_tag/);
   assert.match(guard, /v1\.0\.8/);
   assert.match(guard, /v1\.0\.9/);

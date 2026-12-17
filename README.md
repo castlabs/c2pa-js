@@ -114,8 +114,10 @@ Both inherited release jobs now require `github.repository == 'contentauth/c2pa-
 `release.yml` runs only on pushes to `main`. The Castlabs default branch is
 `stardustproof/main`, so Castlabs merges do not run Changesets, automatic npm
 publication or the inherited release-docs job. `main` mirrors upstream `main`
-and carries upstream's `release.yml` without these guards, so every mirror update
-runs upstream's release jobs in this repository. The npm commands themselves are unchanged.
+and carries upstream's `release.yml` without these guards, so the **Release**
+workflow is disabled in this repository's GitHub Actions settings; if it is
+re-enabled, mirror updates can run upstream's release jobs here. The npm
+commands themselves are unchanged.
 The manual workflow and its helpers must first be reviewed and merged onto
 the Castlabs repository's default branch before GitHub registers
 `workflow_dispatch`. An unshared local commit cannot be built by a hosted runner:

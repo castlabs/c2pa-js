@@ -26,12 +26,14 @@ contributor, answer the review's findings in their threads as usual.
 fast-forwarding to upstream. `stardustproof/main` is the default branch:
 upstream's code plus castlabs' own files and changes (castlabs' sections of
 this file, `CLAUDE.md`, `REVIEW.md`, `.github/percival.yml`, the
-dependency-update workflow and its mapping, and the Castlabs release-bundle
-workflows and tools). Merge `main` into `stardustproof/main` with a merge
-commit (never a squash) after each mirror update, and at least monthly or
-when CI on `stardustproof/main` fails for reasons upstream has fixed (a new
-toolchain release or advisory). Keep conflict resolutions reviewable:
-resolve them in the merge commit and describe each one in the PR.
+dependency-update workflow and its mapping, the Castlabs release-bundle
+workflows and tools, and castlabs' edits to upstream's `ci.yml`,
+`release.yml` and `README.md`). Merge `main` into `stardustproof/main` with
+a merge commit (never a squash) after each mirror update, and at least
+monthly or when CI on `stardustproof/main` fails for reasons upstream has
+fixed (a new toolchain release or advisory). Keep conflict resolutions
+reviewable: resolve them in the merge commit and describe each one in the
+PR.
 
 Upstream has its own `AGENTS.md`; on a merge-up, keep upstream's text and
 these castlabs sections side by side.
